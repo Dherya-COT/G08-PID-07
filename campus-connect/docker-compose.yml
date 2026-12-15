@@ -1,0 +1,17 @@
+# PostgreSQL for local development:  docker compose up -d
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cc
+      POSTGRES_PASSWORD: cc_dev_pw
+      POSTGRES_DB: campus_connect
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cc -d campus_connect"]
+      interval: 5s
+      retries: 10
+volumes:
+  pgdata:
